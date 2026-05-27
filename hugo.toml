@@ -3,6 +3,8 @@ locale = 'en-us'
 title = "Raphael's Digital Garden"
 theme = 'nojs'
 
+copyright = 'This work is licensed under CC BY-NC-SA 4.0'
+
 [menus]
   [[menus.main]]
     name = 'Home'
@@ -13,6 +15,11 @@ theme = 'nojs'
     name = 'Notes'
     pageRef = '/notes'
     weight = 2
+
+  [[menus.main]]
+    name = 'Website'
+    url = 'https://riyt.dev'
+    weight = 3
 
 [markup]
   [markup.goldmark]
