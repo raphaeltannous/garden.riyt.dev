@@ -1,0 +1,35 @@
+baseURL = 'https://notes.riyt.dev/'
+locale = 'en-us'
+title = "Raphael's Digital Garden"
+theme = 'nojs'
+
+[menus]
+  [[menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 1
+
+  [[menus.main]]
+    name = 'Notes'
+    pageRef = '/notes'
+    weight = 2
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+
+  [markup.highlight]
+    anchorLineNos = true
+    lineNos = 'inline'
+    noClasses = false
+
+
+[params]
+  [params.footer]
+    text = 'Slop made by a human :)'
+    license = '[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0)'
