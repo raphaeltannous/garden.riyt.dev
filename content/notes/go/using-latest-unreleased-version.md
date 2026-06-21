@@ -25,7 +25,8 @@ For the sake of simplicity[^1]. I will keep my host machine unaltered and use a 
     ```
 4. Update the `.bashrc` or whatever shell config that you are using, to set `GOBIN`, `GOPATH`.
     ```bash
-    export GOBIN="/home/arch/sdk/gotip/bin/"
+    export GOBIN="/home/arch/sdk/gotip/bin"
+    export GOPATH="/home/arch/go"
     export PATH="/home/arch/sdk/gotip/bin:$PATH:/home/arch/go/bin"
     ```
 5. Install the latest version of go using `gotip download`.
@@ -33,7 +34,9 @@ For the sake of simplicity[^1]. I will keep my host machine unaltered and use a 
     # This will take some time depending on your computer.
     gotip download
     ```
-6. Uninstall golang that you have installed using the official repositories.
+6. (Optional) Uninstall golang that you have installed using the official repositories.
+
+    **Note:** If you run `gotip download` to update to the latest development version, it will fail, if no stable go version is found. You might want to keep the go stable version.
 7. Clone the `golang/tools` to build and install `gopls`.
     ```bash
     # You can also clone from the github mirror
