@@ -1,14 +1,18 @@
 ---
 date: '2026-06-20T15:55:31+03:00'
 draft: false
-title: 'Using Latest Unreleased Version'
+title: 'Using Latest Unreleased (Development) Version'
 ---
 
-I wanted to use Go version 1.27.0 before the official release. I also wanted to keep using 1.26.X on my host machine.
+> **Note:** This holds for future "versions" of Go, and not just version 1.27.0. `gotip` will get the latest commit from the git repo and builds Go, this means that you will have the latest "version" of Go based on the most recent commit.
 
-I can install the `gotip` tool, and use it download the unrealesed Go version. Then, I can use `gotip` like the `go` command to build, run and install.I also wanted to have an LSP in my editor, either `helix` or `zed`.
+I wanted to use Go version 1.27.0, before the official release. I also, wanted to keep using 1.26.X on my host machine.
 
-For the sake of simplicity. I will keep my host machine unaltered and use a virtual machine to install `gotip`, then `gopls`, and then zed server to use it from the host machine.
+I can install the [gotip](https://pkg.go.dev/golang.org/dl/gotip) tool, and use it download the latest development version of Go. Then, I can use `gotip` like the `go` command to build, run and install.I also wanted to have an LSP in my editor, either [helix](https://helix-editor.com/) or [zed](https://zed.dev/).
+
+For the sake of simplicity[^1]. I will keep my host machine unaltered and use a virtual machine to install `gotip`, then `gopls`, and then zed server to use it from the host machine.
+
+[^1]: Mixing Go development version that is not yet released with Go versions that are released, might cause some problems.
 
 ## Steps
 
@@ -46,6 +50,10 @@ You can now install Zed server, or use ssh + tmux to write code using helix for 
 ## Zed Server
 
 Follow the official [guide](https://zed.dev/docs/remote-development) to install Zed server on the virtual machine.
+
+## Why Not Build `gopls` and Use It?
+
+We can build [gopls](https://go.dev/gopls/) with `gotip` on the host machine, and that will help us have support for Go development version and previous versions of Go. But that works in theory, because `gopls` will try to download the toolchain when `GOTOOLCHAIN` is set to `auto`, and since the development version of Go is yet unreleased, `gopls` will fail and will not be able to download the toolchain.
 
 ## Final Thoughts
 
