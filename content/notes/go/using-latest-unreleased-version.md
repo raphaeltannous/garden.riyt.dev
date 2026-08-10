@@ -2,19 +2,21 @@
 date: '2026-06-20T15:55:31+03:00'
 draft: false
 title: 'Using Latest Unreleased (Development) Version'
+tags: ['Go']
 ---
 
 > **Note:** This holds for future "versions" of Go, and not just version 1.27.0. `gotip` will get the latest commit from the git repo and builds Go, this means that you will have the latest "version" of Go based on the most recent commit.
 
 I wanted to use Go version 1.27.0, before the official release. I also, wanted to keep using 1.26.X on my host machine.
 
-I can install the [gotip](https://pkg.go.dev/golang.org/dl/gotip) tool, and use it download the latest development version of Go. Then, I can use `gotip` like the `go` command to build, run and install.I also wanted to have an LSP in my editor, either [helix](https://helix-editor.com/) or [zed](https://zed.dev/).
+I can install the [gotip](https://pkg.go.dev/golang.org/dl/gotip) tool, and use it download the latest development version of Go. Then, I can use `gotip` like the `go` command to build, run and install. I also wanted to have an LSP in my editor, either [helix](https://helix-editor.com/) or [zed](https://zed.dev/).
 
-For the sake of simplicity[^1]. I will keep my host machine unaltered and use a virtual machine to install `gotip`, then `gopls`, and then zed server to use it from the host machine.
+I figured out 2 ways, to do this:
 
-[^1]: Mixing Go development version that is not yet released with Go versions that are released, might cause some problems.
+1. For the sake of simplicity. I will keep my host machine unaltered and use a virtual machine to install `gotip`, then `gopls`, and then zed server to use it from the host machine.
+2. Use the latest version of `gopls` and have a toggle to switch between
 
-## Steps
+## 1. Virtual Machine Steps
 
 1. Spin up any linux distribution you like.
     - You need to install SSH, and UFW (If you want to enable firewall).
@@ -25,9 +27,9 @@ For the sake of simplicity[^1]. I will keep my host machine unaltered and use a 
     ```
 4. Update the `.bashrc` or whatever shell config that you are using, to set `GOBIN`, `GOPATH`.
     ```bash
-    export GOBIN="/home/arch/sdk/gotip/bin"
-    export GOPATH="/home/arch/go"
-    export PATH="/home/arch/sdk/gotip/bin:$PATH:/home/arch/go/bin"
+    export GOBIN="$HOME/sdk/gotip/bin"
+    export GOPATH="$HOME/go"
+    export PATH="$HOME/sdk/gotip/bin:$PATH:$HOME/go/bin"
     ```
 5. Install the latest version of go using `gotip download`.
     ```bash
@@ -50,16 +52,42 @@ For the sake of simplicity[^1]. I will keep my host machine unaltered and use a 
 
 You can now install Zed server, or use ssh + tmux to write code using helix for example.
 
-## Zed Server
+### Zed Server
 
 Follow the official [guide](https://zed.dev/docs/remote-development) to install Zed server on the virtual machine.
 
-## Why Not Build `gopls` and Use It?
+## 2. Host Machine
 
-We can build [gopls](https://go.dev/gopls/) with `gotip` on the host machine, and that will help us have support for Go development version and previous versions of Go. But that works in theory, because `gopls` will try to download the toolchain when `GOTOOLCHAIN` is set to `auto`, and since the development version of Go is yet unreleased, `gopls` will fail and will not be able to download the toolchain.
+1. You should have go installed on your machine.
+2. Install `gotip`.
+    ```bash
+    go install golang.org/dl/gotip@latest
+    ```
+3. Install the latest version of go using `gotip download`.
+    ```bash
+    # This will take some time depending on your computer.
+    gotip download
+    ```
+4. Clone the `golang/tools` to build and install `gopls`.
+    ```bash
+    # You can also clone from the github mirror
+    git clone https://go.googlesource.com/tools.git
+    ```
+5. Build and install `gopls` from source.
+    ```bash
+    cd tools/gopls
+    gotip install .
+    ```
+6. Now when you want to use the development version you can just set the path of `gotip` before the `go` stable path.
+    ```bash
+    # For gopls to pickup the deveploment version before the stable version.
+    export PATH="$HOME/sdk/gotip/bin:$PATH"
+    ```
 
 ## Final Thoughts
 
-This setup will sandbox the latest unrealesed version of Go in a virtual machine, and have the stable version of Go on your host machine. You can still write stable go code on your host machine, and unstable on the virtual machine.
+The [first](<using-latest-unreleased-version#1. Virtual Machine Steps>) setup will sandbox the latest unrealesed version of Go in a virtual machine, and have the stable version of Go on your host machine. You can still write stable go code on your host machine, and "unstable" on the virtual machine. Using Zed client on your host machine to access the Zed server on the virtual machine will make your coding experience as smooth as coding on the host machine.
 
-Using Zed client on your host machine to access the Zed server on the virtual machine will make your coding experience as smooth as coding on the host machine.
+The [second](<using-latest-unreleased-version#2. Host Machine>) setup will allow you to have a toggle switch between the latest version and the stable version on your host machine.
+
+Happy Goding!
