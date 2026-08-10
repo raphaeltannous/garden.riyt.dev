@@ -1,4 +1,4 @@
-baseURL = 'https://notes.riyt.dev/'
+baseURL = 'https://garden.riyt.dev/'
 locale = 'en-us'
 title = "Raphael's Digital Garden"
 theme = 'nojs'
